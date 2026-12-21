@@ -532,9 +532,8 @@ code {
 
 .creeper-lane {
   position: relative;
-  height: 88px;
+  height: 132px;
   overflow: hidden;
-  background: linear-gradient(180deg, rgba(5, 10, 7, 0) 0%, rgba(5, 14, 9, 0.55) 100%);
 }
 
 .creeper-canvas {
@@ -1155,7 +1154,7 @@ code {
   }
 
   .creeper-lane {
-    height: 76px;
+    height: 106px;
   }
 
   .cta-banner {

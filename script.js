@@ -112,7 +112,7 @@
     if (!ctx) return;
 
     const GRID_W = 8;
-    const GRID_H = 25;
+    const GRID_H = 26;
 
     const HEAD = [
       "LGGDGGDL",
@@ -134,38 +134,38 @@
       "GGDGLGGG",
       "LGGGGDLG",
       "GGDLGGDG",
-      "DGGGLGGD"
+      "DGGGLGGD",
+      "GDGGLGGD",
+      "GGDGGDLG"
     ];
     const LEG_LEFT = [
-      "DGGS",
-      "GLGS",
-      "GGDS",
-      "DGGS",
-      "GLGS",
-      "GGDS",
-      "DDDS"
+      "DGLG",
+      "GLGD",
+      "GDGL",
+      "LGDG",
+      "DGDD",
+      "SDGD"
     ];
     const LEG_RIGHT = [
-      "SGGD",
-      "SGLG",
-      "SGDG",
-      "SGGD",
-      "SGLG",
-      "SGDG",
-      "SDDD"
+      "GLGD",
+      "LGDG",
+      "DGLG",
+      "GDGL",
+      "DDGD",
+      "DGDS"
     ];
 
     const PALETTE = {
       L: "#6cc564",
       G: "#4ea551",
       D: "#3a8241",
-      S: "#2b6335",
+      S: "#214a2b",
       B: "#09120c"
     };
     const CHUNK_COLORS = ["#66bd5f", "#4ea551", "#3a8241", "#2a6334", "#8bd77e", "#1d4b29"];
     const SMOKE_COLORS = ["188, 205, 196", "150, 170, 160", "120, 140, 130"];
 
-    const SPEED = 34;
+    const SPEED = 40;
     const RESPAWN_DELAY = 3.1;
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -204,7 +204,7 @@
       canvas.width = Math.max(1, Math.round(w * dpr));
       canvas.height = Math.max(1, Math.round(h * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      state.scale = Math.max(1.8, Math.min(3.2, (h - 14) / GRID_H));
+      state.scale = Math.max(1.8, Math.min(5.4, (h - 14) / GRID_H));
     }
 
     function drawGrid(rows, col0, row0, originX, originY, scale) {
@@ -236,18 +236,20 @@
       ctx.save();
       ctx.fillStyle = "rgba(0, 0, 0, 0.38)";
       ctx.beginPath();
-      ctx.ellipse(cx, base - 0.5, sw * 0.72, 2.3, 0, 0, Math.PI * 2);
+      ctx.ellipse(cx, base - 0.5, sw * 0.72, Math.max(2.4, s * 0.5), 0, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
 
       const swing = reduceMotion ? 0 : Math.sin(c.phase);
-      const liftLeft = Math.max(0, swing) * 1.15 * s;
-      const liftRight = Math.max(0, -swing) * 1.15 * s;
+      const liftLeft = Math.max(0, swing) * 1.4 * s;
+      const liftRight = Math.max(0, -swing) * 1.4 * s;
+      const stride = swing * 0.5 * s;
+      const bob = reduceMotion ? 0 : -Math.abs(swing) * 0.5 * s;
 
-      drawGrid(LEG_LEFT, 0, 18, c.x, top - liftLeft, s);
-      drawGrid(LEG_RIGHT, 4, 18, c.x, top - liftRight, s);
-      drawGrid(BODY, 0, 8, c.x, top, s);
-      drawGrid(HEAD, 0, 0, c.x, top, s);
+      drawGrid(LEG_LEFT, 0, 20, c.x + stride, top - liftLeft + bob, s);
+      drawGrid(LEG_RIGHT, 4, 20, c.x - stride, top - liftRight + bob, s);
+      drawGrid(BODY, 0, 8, c.x, top + bob, s);
+      drawGrid(HEAD, 0, 0, c.x, top + bob, s);
     }
 
     function spawnExplosion(cx, cy) {
@@ -263,7 +265,7 @@
           vy: Math.sin(angle) * speed - 70,
           gravity: 430,
           drag: 0.985,
-          size: 2.5 + Math.random() * 3.5,
+          size: 3 + Math.random() * 4,
           color: CHUNK_COLORS[(Math.random() * CHUNK_COLORS.length) | 0],
           life,
           maxLife: life
@@ -282,8 +284,8 @@
           vy: Math.sin(angle) * speed - 26,
           gravity: -16,
           drag: 0.975,
-          size: 6 + Math.random() * 7,
-          grow: 9 + Math.random() * 8,
+          size: 7 + Math.random() * 8,
+          grow: 10 + Math.random() * 9,
           color: SMOKE_COLORS[(Math.random() * SMOKE_COLORS.length) | 0],
           life,
           maxLife: life
@@ -309,8 +311,8 @@
         });
       }
 
-      state.rings.push({ x: cx, y: cy, life: 0.38, maxLife: 0.38, start: 8, grow: 84 });
-      state.rings.push({ x: cx, y: cy, life: 0.52, maxLife: 0.52, start: 4, grow: 104 });
+      state.rings.push({ x: cx, y: cy, life: 0.38, maxLife: 0.38, start: 8, grow: 96 });
+      state.rings.push({ x: cx, y: cy, life: 0.52, maxLife: 0.52, start: 4, grow: 120 });
     }
 
     function explode() {
@@ -366,7 +368,7 @@
 
       if (c.alive) {
         if (!reduceMotion) {
-          c.phase += dt * 8.2;
+          c.phase += dt * 7.2;
           c.x += c.dir * SPEED * dt;
         }
 

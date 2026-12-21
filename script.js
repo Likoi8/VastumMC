@@ -56,13 +56,11 @@
   const headerStatus = document.getElementById("header-status");
   const headerStatusText = document.getElementById("header-status-text");
   const playersOnline = document.getElementById("players-online");
-  const cardStatus = document.getElementById("server-card-status");
 
   function setStatus(state, text) {
-    if (headerStatus) {
-      headerStatus.classList.remove("online", "offline");
-      if (state) headerStatus.classList.add(state);
-    }
+    if (!headerStatus) return;
+    headerStatus.classList.remove("online", "offline");
+    if (state) headerStatus.classList.add(state);
     if (headerStatusText) headerStatusText.textContent = text;
   }
 
@@ -81,7 +79,6 @@
       if (!data || !data.online) {
         setStatus("offline", "Сервер офлайн");
         if (playersOnline) playersOnline.textContent = "0";
-        if (cardStatus) cardStatus.textContent = "Офлайн";
         return;
       }
 
@@ -90,11 +87,9 @@
 
       setStatus("online", `Онлайн: ${online}/${max}`);
       if (playersOnline) playersOnline.textContent = String(online);
-      if (cardStatus) cardStatus.textContent = `${online} / ${max}`;
     } catch (e) {
       setStatus("", "Статус недоступен");
       if (playersOnline) playersOnline.textContent = "—";
-      if (cardStatus) cardStatus.textContent = "Нет данных";
     } finally {
       clearTimeout(timeout);
     }
@@ -107,4 +102,83 @@
 
   const year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
+
+  /* ---------- Floating pixel particles ---------- */
+
+  const canvas = document.getElementById("particles");
+  if (!canvas) return;
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  const colors = ["57, 224, 196", "244, 214, 124", "143, 245, 221"];
+  let width = 0;
+  let height = 0;
+  let particles = [];
+  let rafId = null;
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const count = Math.max(18, Math.min(54, Math.floor((width * height) / 30000)));
+    particles = Array.from({ length: count }, () => makeParticle(true));
+  }
+
+  function makeParticle(randomY) {
+    const size = Math.random() < 0.82 ? 2 : 4;
+    return {
+      x: Math.random() * width,
+      y: randomY ? Math.random() * height : height + 10,
+      size,
+      speed: 0.15 + Math.random() * 0.5,
+      drift: (Math.random() - 0.5) * 0.22,
+      alpha: 0.12 + Math.random() * 0.35,
+      phase: Math.random() * Math.PI * 2,
+      color: colors[Math.floor(Math.random() * colors.length)]
+    };
+  }
+
+  function draw(time) {
+    ctx.clearRect(0, 0, width, height);
+
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      if (!reduceMotion) {
+        p.y -= p.speed;
+        p.x += p.drift + Math.sin(time * 0.0005 + p.phase) * 0.08;
+        if (p.y < -10) particles[i] = makeParticle(false);
+        if (p.x < -10) p.x = width + 10;
+        if (p.x > width + 10) p.x = -10;
+      }
+
+      ctx.fillStyle = `rgba(${p.color}, ${p.alpha})`;
+      ctx.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size);
+    }
+
+    if (!reduceMotion) {
+      rafId = requestAnimationFrame(draw);
+    }
+  }
+
+  function start() {
+    resize();
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(draw);
+  }
+
+  let resizeTimer = null;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(start, 150);
+  });
+
+  start();
 })();

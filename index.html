@@ -3,23 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#062b2d">
+  <meta name="theme-color" content="#071012">
   <title>VastumMC — русскоязычный сервер Minecraft 26.3</title>
-  <meta name="description" content="VastumMC — русскоязычный сервер Minecraft 26.3. Выживание, экономика, профессии, голосовой чат и кастомные скины. IP: 85.174.187.87:25565">
+  <meta name="description" content="VastumMC — русскоязычный сервер Minecraft 26.3. Выживание, экономика, профессии, голосовой чат и кастомные скины. Адрес: vastum-mc.duckdns.org">
   <meta property="og:title" content="VastumMC — русскоязычный сервер Minecraft">
-  <meta property="og:description" content="Заходи на VastumMC: выживание, экономика, профессии, голосовой чат и скины. IP: 85.174.187.87:25565">
+  <meta property="og:description" content="Заходи на VastumMC: выживание, экономика, профессии, голосовой чат и скины. Адрес: vastum-mc.duckdns.org">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/png" href="server-icon.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <canvas id="particles" aria-hidden="true"></canvas>
-
   <header class="site-header" id="top">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="VastumMC — на главную">
-        <img src="server-icon.png" alt="Логотип VastumMC" width="44" height="44">
-        <span class="brand-text">Vastum<span>MC</span></span>
+        <img src="server-icon.png" alt="Логотип VastumMC" width="40" height="40">
+        <span class="brand-text">VastumMC</span>
       </a>
 
       <nav class="nav" aria-label="Основная навигация">
@@ -38,61 +36,69 @@
 
   <main>
     <section class="hero">
-      <div class="hero-glow hero-glow-1" aria-hidden="true"></div>
-      <div class="hero-glow hero-glow-2" aria-hidden="true"></div>
-
       <div class="container hero-grid">
         <div class="hero-copy">
-          <div class="eyebrow"><span class="eyebrow-dot"></span> Русскоязычный Minecraft-сервер</div>
-          <h1>Твой мир.<br>Твоя <span class="gradient-text">VastumMC</span>.</h1>
+          <div class="eyebrow">Minecraft 26.3 · Выживание</div>
+          <h1>VastumMC</h1>
+          <p class="hero-subtitle">Русскоязычный сервер Minecraft с классическим выживанием, экономикой и голосовым чатом.</p>
           <p class="hero-lead">
-            Выживай, развивай экономику, выбирай профессию и общайся голосом.
-            Сервер на актуальном ядре Minecraft <strong>26.3</strong> с поддержкой
-            разных версий клиента.
+            Строй базу, исследуй мир, выбирай профессию и играй вместе с другими.
+            Сервер работает на актуальном ядре Minecraft <strong>26.3</strong> и поддерживает подключение с разных версий клиента.
           </p>
 
-          <div class="ip-card">
-            <div class="ip-info">
-              <span class="ip-label">IP сервера</span>
-              <code id="server-ip">85.174.187.87:25565</code>
+          <div class="address-block">
+            <div class="address-info">
+              <span class="address-label">Адрес сервера</span>
+              <code id="server-ip">vastum-mc.duckdns.org</code>
             </div>
-            <button class="btn btn-primary copy-btn" type="button" data-copy="85.174.187.87:25565">
+            <button class="btn btn-primary copy-btn" type="button" data-copy="vastum-mc.duckdns.org">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1Zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H8V7h11v14Z"/></svg>
-              Скопировать IP
+              Скопировать адрес
             </button>
           </div>
 
           <div class="hero-actions">
             <a class="btn btn-ghost" href="#start">Как начать играть</a>
-            <a class="btn btn-ghost" href="#features">Что внутри</a>
-          </div>
-
-          <ul class="hero-chips" aria-label="Кратко о сервере">
-            <li>Minecraft 26.3</li>
-            <li>До 50 игроков</li>
-            <li>Голосовой чат</li>
-            <li>Выживание</li>
-          </ul>
-        </div>
-
-        <div class="hero-visual" aria-hidden="true">
-          <div class="portal-ring"></div>
-          <div class="crest-frame">
-            <img src="server-icon.png" alt="" width="256" height="256">
-          </div>
-          <div class="float-card float-card-1">
-            <span class="float-icon">⛏</span>
-            <div><strong>Выживание</strong><small>строй, исследуй, развивайся</small></div>
-          </div>
-          <div class="float-card float-card-2">
-            <span class="float-icon">🎧</span>
-            <div><strong>Voice Chat</strong><small>общайся голосом в игре</small></div>
-          </div>
-          <div class="float-card float-card-3">
-            <span class="float-icon">🪙</span>
-            <div><strong>Экономика</strong><small>магазины и профессии</small></div>
+            <a class="btn btn-ghost" href="#features">Возможности сервера</a>
           </div>
         </div>
+
+        <aside class="server-card" aria-label="Информация о сервере">
+          <div class="server-card-head">
+            <img src="server-icon.png" alt="" width="64" height="64">
+            <div>
+              <strong>VastumMC</strong>
+              <span>Сервер Minecraft · Выживание</span>
+            </div>
+          </div>
+
+          <dl class="spec-list">
+            <div>
+              <dt>Адрес</dt>
+              <dd><code>vastum-mc.duckdns.org</code></dd>
+            </div>
+            <div>
+              <dt>Версия</dt>
+              <dd>Minecraft 26.3</dd>
+            </div>
+            <div>
+              <dt>Режим</dt>
+              <dd>Выживание</dd>
+            </div>
+            <div>
+              <dt>Слоты</dt>
+              <dd>до 50 игроков</dd>
+            </div>
+            <div>
+              <dt>Онлайн</dt>
+              <dd id="server-card-status">Проверяем…</dd>
+            </div>
+          </dl>
+
+          <button class="btn btn-primary btn-wide copy-btn" type="button" data-copy="vastum-mc.duckdns.org">
+            Подключиться — скопировать адрес
+          </button>
+        </aside>
       </div>
     </section>
 
@@ -121,8 +127,8 @@
       <div class="container">
         <div class="section-head">
           <span class="section-kicker">Возможности</span>
-          <h2>Всё для уютного выживания</h2>
-          <p>Мы собрали плагины, которые делают игру разнообразнее, но не ломают классический Minecraft.</p>
+          <h2>Всё необходимое для игры</h2>
+          <p>Плагины делают выживание разнообразнее, сохраняя классический игровой процесс Minecraft.</p>
         </div>
 
         <div class="features-grid">
@@ -131,7 +137,7 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5Zm0 2.3L18.5 8 12 11.7 5.5 8 12 4.3ZM5 9.7l6 3.4v6.2l-6-3.3V9.7Zm8 9.6v-6.2l6-3.4v6.3l-6 3.3Z"/></svg>
             </div>
             <h3>Классическое выживание</h3>
-            <p>Исследуй мир, строй базы, развивай хозяйство и играй в своём темпе на дружелюбном сервере.</p>
+            <p>Исследуй мир, строй базы, развивай хозяйство и играй в своём темпе.</p>
           </article>
 
           <article class="feature-card">
@@ -139,7 +145,7 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 2c.7 0 1.4.1 2 .3V7h-4V4.3c.6-.2 1.3-.3 2-.3ZM4.3 10H8v4H4.3c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2Zm2 6H9.5v2.7A8 8 0 0 1 6.3 16Zm5.7 2v-3h4v2.7c-.6.2-1.3.3-2 .3s-1.4-.1-2-.3Zm4-11V4.3A8 8 0 0 1 17.7 8H16V10h4v-2h-2.3A10 10 0 0 0 12 2Z"/></svg>
             </div>
             <h3>Экономика и магазины</h3>
-            <p>Зарабатывай валюту, открывай магазины и покупай нужные ресурсы у других игроков.</p>
+            <p>Зарабатывай валюту, открывай магазины и покупай ресурсы у других игроков.</p>
           </article>
 
           <article class="feature-card">
@@ -155,7 +161,7 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a4 4 0 0 0-4 4v4a4 4 0 0 0 8 0V7a4 4 0 0 0-4-4Zm-2 4c0-1.1.9-2 2-2s2 .9 2 2v4a2 2 0 1 1-4 0V7Zm-1.5 5.2A3 3 0 0 0 4 15v1a7 7 0 0 0 5 6.7V21a2 2 0 0 0 4 0v-1.1A5 5 0 0 0 18 14v-1h2v-2h-2v1a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3v1.1c.5-.3 1-.4 1.5-.4ZM11 19h2v2h-2v-2Z"/></svg>
             </div>
             <h3>Голосовой чат</h3>
-            <p>Встроенный proximity voice chat: слышно тех, кто рядом, и можно собрать компанию для совместной игры.</p>
+            <p>Встроенный proximity voice chat: слышно игроков рядом и удобно собирать компанию.</p>
           </article>
 
           <article class="feature-card">
@@ -171,7 +177,7 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg>
             </div>
             <h3>Телепорт и исследования</h3>
-            <p>Исчерпал окрестности? Отправляйся в случайную точку мира и находи новые места для базы.</p>
+            <p>Отправляйся в случайную точку мира и находи новые места для базы.</p>
           </article>
 
           <article class="feature-card">
@@ -179,7 +185,7 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 2c1.7 0 3.2.6 4.4 1.6L6.6 16.4A7 7 0 0 1 12 5Zm0 14c-1.7 0-3.2-.6-4.4-1.6L17.4 7.6A7 7 0 0 1 12 19Z"/></svg>
             </div>
             <h3>Поддержка версий</h3>
-            <p>Играй с Minecraft 26.3 или с более старых версий — сервер поддерживает подключение через ViaVersion.</p>
+            <p>Основная версия — Minecraft 26.3. Подключение со старых версий работает через ViaVersion.</p>
           </article>
 
           <article class="feature-card">
@@ -187,7 +193,7 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1 15h2v-2h-2v2Zm0-4h2V7h-2v6Z"/></svg>
             </div>
             <h3>Защита аккаунта</h3>
-            <p>Вход на сервер защищён паролем: при первом заходе зарегистрируйся командой <code>/register</code>.</p>
+            <p>Вход защищён паролем: при первом заходе зарегистрируйся командой <code>/register</code>.</p>
           </article>
         </div>
       </div>
@@ -197,37 +203,37 @@
       <div class="container">
         <div class="section-head">
           <span class="section-kicker">Как начать</span>
-          <h2>Три шага до игры</h2>
-          <p>Ничего скачивать не нужно — только Minecraft и адрес сервера.</p>
+          <h2>Подключение за три шага</h2>
+          <p>Дополнительно скачивать ничего не нужно — достаточно Minecraft и адреса сервера.</p>
         </div>
 
         <div class="steps">
           <div class="step-card">
             <span class="step-num">01</span>
-            <h3>Скопируй IP</h3>
-            <p>Нажми на кнопку копирования и добавь сервер в список multiplayer.</p>
-            <code class="step-code">85.174.187.87:25565</code>
+            <h3>Скопируй адрес</h3>
+            <p>Скопируй адрес сервера и добавь его в список multiplayer.</p>
+            <code class="step-code">vastum-mc.duckdns.org</code>
           </div>
           <div class="step-card">
             <span class="step-num">02</span>
             <h3>Запусти Minecraft</h3>
-            <p>Рекомендуем версию <strong>26.3</strong>. Более старые версии тоже поддерживаются.</p>
+            <p>Рекомендуемая версия — <strong>26.3</strong>. Более старые версии также поддерживаются.</p>
           </div>
           <div class="step-card">
             <span class="step-num">03</span>
             <h3>Подключайся</h3>
-            <p>Войди на сервер, зарегистрируйся через <code>/register</code> и начинай своё приключение.</p>
+            <p>Войди на сервер, зарегистрируйся через <code>/register</code> и начинай игру.</p>
           </div>
         </div>
 
         <div class="cta-banner">
           <div>
-            <h3>Готов начать?</h3>
-            <p>Скопируй адрес и присоединяйся к VastumMC прямо сейчас.</p>
+            <h3>Готовы начать?</h3>
+            <p>Скопируйте адрес и присоединяйтесь к VastumMC.</p>
           </div>
-          <button class="btn btn-primary copy-btn" type="button" data-copy="85.174.187.87:25565">
+          <button class="btn btn-primary copy-btn" type="button" data-copy="vastum-mc.duckdns.org">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1Zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H8V7h11v14Z"/></svg>
-            85.174.187.87:25565
+            vastum-mc.duckdns.org
           </button>
         </div>
       </div>
@@ -247,7 +253,7 @@
           <div class="rule-card"><span class="rule-ok">✓</span><p>Не эксплуатируй баги и не ломай экономику сервера — сообщи о находке администрации.</p></div>
           <div class="rule-card"><span class="rule-ok">✓</span><p>Не спамь в чате, не рекламируй сторонние серверы и не занимайся обманом.</p></div>
           <div class="rule-card"><span class="rule-ok">✓</span><p>Не разрушай чужие постройки и не воруй ресурсы без согласия владельца.</p></div>
-          <div class="rule-card"><span class="rule-ok">✓</span><p>Заходи с удовольствием и помогай новичкам освоиться на сервере.</p></div>
+          <div class="rule-card"><span class="rule-ok">✓</span><p>Помогай новичкам освоиться на сервере.</p></div>
         </div>
       </div>
     </section>
@@ -262,7 +268,7 @@
         <div class="faq-list">
           <details>
             <summary>Как зайти на сервер?</summary>
-            <p>Скопируй адрес <code>85.174.187.87:25565</code>, открой Minecraft → «Сетевая игра» → «Добавить сервер» → вставь IP и подключись.</p>
+            <p>Скопируй адрес <code>vastum-mc.duckdns.org</code>, открой Minecraft → «Сетевая игра» → «Добавить сервер» → вставь адрес и подключись.</p>
           </details>
           <details>
             <summary>Какая версия Minecraft нужна?</summary>
@@ -292,7 +298,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <img src="server-icon.png" alt="" width="36" height="36">
+        <img src="server-icon.png" alt="" width="32" height="32">
         <div>
           <strong>VastumMC</strong>
           <span>Русскоязычный сервер Minecraft 26.3</span>
@@ -308,7 +314,7 @@
     </div>
   </footer>
 
-  <div class="toast" id="toast" role="status" aria-live="polite">IP скопирован!</div>
+  <div class="toast" id="toast" role="status" aria-live="polite">Адрес скопирован!</div>
 
   <script src="script.js"></script>
 </body>

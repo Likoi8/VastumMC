@@ -18,5 +18,5 @@ python3 -m http.server 8080
 
 - `index.html` — разметка лендинга
 - `styles.css` — тёмная teal/gold тема в стиле логотипа сервера
-- `script.js` — копирование IP, онлайн-статус через mcsrvstat.us, анимация частиц
+- `script.js` — копирование IP, онлайн-статус через mcstatus.io, анимация частиц
 - `server-icon.png` — иконка сервера (логотип и favicon)

@@ -66,11 +66,11 @@
 
   async function loadServerStatus() {
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 8000);
+    const timeout = setTimeout(() => controller.abort(), 10000);
 
     try {
       const response = await fetch(
-        `https://api.mcsrvstat.us/3/${SERVER_HOST}:${SERVER_PORT}`,
+        `https://api.mcstatus.io/v2/status/java/${SERVER_HOST}:${SERVER_PORT}`,
         { signal: controller.signal, cache: "no-store" }
       );
       if (!response.ok) throw new Error(`HTTP ${response.status}`);

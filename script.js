@@ -167,7 +167,7 @@
     const CHUNK_COLORS = ["#66bd5f", "#4ea551", "#3a8241", "#2a6334", "#8bd77e", "#1d4b29"];
     const SMOKE_COLORS = ["188, 205, 196", "150, 170, 160", "120, 140, 130"];
 
-    const SPEED = 40;
+    const SPEED = 60;
     const STEP_SPEED = 6.6;
     const RESPAWN_DELAY = 3.1;
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -226,17 +226,24 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
+    function snapPx(v) {
+      const d = state.dpr;
+      return Math.round(v * d) / d;
+    }
+
     function drawGrid(rows, col0, row0, originX, originY, scale) {
+      const ox = snapPx(originX);
+      const oy = snapPx(originY);
       for (let r = 0; r < rows.length; r++) {
         const line = rows[r];
-        const y1 = Math.round(originY + (row0 + r) * scale);
-        const y2 = Math.round(originY + (row0 + r + 1) * scale);
+        const y1 = oy + snapPx((row0 + r) * scale);
+        const y2 = oy + snapPx((row0 + r + 1) * scale);
         const h = Math.max(1, y2 - y1);
         for (let c = 0; c < line.length; c++) {
           const ch = line[c];
           if (ch === ".") continue;
-          const x1 = Math.round(originX + (col0 + c) * scale);
-          const x2 = Math.round(originX + (col0 + c + 1) * scale);
+          const x1 = ox + snapPx((col0 + c) * scale);
+          const x2 = ox + snapPx((col0 + c + 1) * scale);
           ctx.fillStyle = PALETTE[ch] || PALETTE.G;
           ctx.fillRect(x1, y1, Math.max(1, x2 - x1), h);
         }
@@ -257,7 +264,7 @@
       const top = base - sh;
       if (base < -24 || top > state.h + 24) return;
 
-      const cx = Math.round(c.x + sw / 2);
+      const cx = snapPx(c.x + sw / 2);
 
       ctx.fillStyle = "rgba(0, 0, 0, 0.38)";
       ctx.beginPath();

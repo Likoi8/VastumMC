@@ -92,6 +92,7 @@ code {
   border: 1px solid rgba(217, 195, 126, 0.14);
   border-radius: 7px;
   padding: 0.12em 0.42em;
+  white-space: nowrap;
 }
 
 .container {
@@ -738,6 +739,7 @@ code {
   margin: 0 0 14px;
   color: var(--muted);
   font-size: 0.93rem;
+  text-wrap: pretty;
 }
 
 .step-code {

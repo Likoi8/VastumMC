@@ -225,7 +225,11 @@ code {
   width: 18px;
   height: 18px;
   flex-shrink: 0;
-  fill: currentColor;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .btn:hover {
@@ -502,7 +506,11 @@ code {
 .float-icon svg {
   width: 19px;
   height: 19px;
-  fill: var(--teal);
+  fill: none;
+  stroke: var(--teal);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .float-card-1 {
@@ -518,6 +526,24 @@ code {
 .float-card-3 {
   bottom: 22px;
   left: 18px;
+}
+
+/* ---------- Creeper lane ---------- */
+
+.creeper-lane {
+  position: relative;
+  height: 88px;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(5, 10, 7, 0) 0%, rgba(5, 14, 9, 0.55) 100%);
+}
+
+.creeper-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 /* ---------- Stats ---------- */
@@ -659,7 +685,11 @@ code {
 .feature-icon svg {
   width: 23px;
   height: 23px;
-  fill: var(--teal);
+  fill: none;
+  stroke: var(--teal);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .feature-card h3 {
@@ -796,6 +826,15 @@ code {
   color: var(--teal);
   font-size: 0.8rem;
   font-weight: 900;
+}
+
+.rule-ok svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* ---------- FAQ ---------- */
@@ -1113,6 +1152,10 @@ code {
   .portal-ring {
     width: 240px;
     height: 240px;
+  }
+
+  .creeper-lane {
+    height: 76px;
   }
 
   .cta-banner {

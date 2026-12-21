@@ -127,6 +127,8 @@ code {
 .logo-mark {
   width: auto;
   height: 42px;
+  aspect-ratio: 519 / 398;
+  object-fit: contain;
   flex-shrink: 0;
   filter: drop-shadow(0 0 14px rgba(57, 224, 196, 0.28));
 }
@@ -469,6 +471,8 @@ code {
   width: 280px;
   max-width: 100%;
   height: auto;
+  aspect-ratio: 519 / 398;
+  object-fit: contain;
   filter: drop-shadow(0 0 30px rgba(57, 224, 196, 0.35));
 }
 
@@ -485,7 +489,6 @@ code {
   background: rgba(6, 32, 34, 0.9);
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
   backdrop-filter: blur(10px);
-  animation: float 5s ease-in-out infinite;
 }
 
 .float-card strong {
@@ -509,7 +512,12 @@ code {
   flex-shrink: 0;
   border-radius: 10px;
   background: rgba(57, 224, 196, 0.12);
-  font-size: 1.05rem;
+}
+
+.float-icon svg {
+  width: 19px;
+  height: 19px;
+  fill: var(--teal);
 }
 
 .float-card-1 {
@@ -520,18 +528,11 @@ code {
 .float-card-2 {
   right: -14px;
   top: 150px;
-  animation-delay: -1.8s;
 }
 
 .float-card-3 {
   bottom: 22px;
   left: 18px;
-  animation-delay: -3.2s;
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-9px); }
 }
 
 /* ---------- Stats ---------- */

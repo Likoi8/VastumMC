@@ -265,7 +265,7 @@ code {
 
 .hero {
   position: relative;
-  padding: 88px 0 70px;
+  padding: 88px 0 150px;
   overflow: hidden;
 }
 
@@ -528,19 +528,15 @@ code {
   left: 18px;
 }
 
-/* ---------- Creeper lane ---------- */
-
-.creeper-lane {
-  position: relative;
-  height: 132px;
-  overflow: hidden;
-}
+/* ---------- Creeper overlay ---------- */
 
 .creeper-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 40;
   display: block;
-  width: 100%;
-  height: 100%;
-  touch-action: manipulation;
+  pointer-events: none;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -1022,7 +1018,7 @@ code {
   }
 
   .hero {
-    padding: 58px 0 48px;
+    padding: 58px 0 118px;
   }
 
   .hero-grid {
@@ -1151,10 +1147,6 @@ code {
   .portal-ring {
     width: 240px;
     height: 240px;
-  }
-
-  .creeper-lane {
-    height: 106px;
   }
 
   .cta-banner {

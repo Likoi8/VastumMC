@@ -11,10 +11,11 @@
   <meta property="og:type" content="website">
   <link rel="icon" type="image/png" href="server-icon.png?v=3">
   <link rel="apple-touch-icon" href="server-icon.png?v=3">
-  <link rel="stylesheet" href="styles.css?v=12">
+  <link rel="stylesheet" href="styles.css?v=13">
 </head>
 <body>
   <canvas id="particles" aria-hidden="true"></canvas>
+  <canvas id="creeper-canvas" class="creeper-canvas" aria-hidden="true"></canvas>
 
   <header class="site-header" id="top">
     <div class="container header-inner">
@@ -116,10 +117,6 @@
         </div>
       </div>
     </section>
-
-    <div class="creeper-lane" aria-hidden="true">
-      <canvas id="creeper-canvas" class="creeper-canvas"></canvas>
-    </div>
 
     <section class="stats-strip" aria-label="Показатели сервера">
       <div class="container stats-grid">
@@ -335,6 +332,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite">Адрес скопирован!</div>
 
-  <script src="script.js?v=12"></script>
+  <script src="script.js?v=13"></script>
 </body>
 </html>

@@ -103,13 +103,15 @@
   const year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
 
-  /* ---------- Creeper lane ---------- */
+  /* ---------- Creeper overlay ---------- */
 
   (() => {
     const canvas = document.getElementById("creeper-canvas");
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
+
+    const statsStrip = document.querySelector(".stats-strip");
 
     const GRID_W = 8;
     const GRID_H = 26;
@@ -166,6 +168,7 @@
     const SMOKE_COLORS = ["188, 205, 196", "150, 170, 160", "120, 140, 130"];
 
     const SPEED = 40;
+    const STEP_SPEED = 6.6;
     const RESPAWN_DELAY = 3.1;
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -173,7 +176,7 @@
       w: 0,
       h: 0,
       dpr: 1,
-      scale: 2.6,
+      scale: 118 / GRID_H,
       last: 0,
       now: 0,
       respawnAt: 0,
@@ -183,8 +186,21 @@
       flashY: 0,
       particles: [],
       rings: [],
-      creeper: { x: 0, dir: 1, phase: 0, alive: true }
+      creeper: { x: 0, dir: 1, turn: 1, phase: 0, alive: true }
     };
+
+    let hoverCursor = false;
+
+    function setHoverCursor(on) {
+      if (on === hoverCursor && !on) return;
+      hoverCursor = on;
+      document.documentElement.style.cursor = on ? "pointer" : "";
+    }
+
+    function groundY() {
+      if (!statsStrip) return state.h - 48;
+      return statsStrip.getBoundingClientRect().top;
+    }
 
     function spriteSize() {
       const sw = GRID_W * state.scale;
@@ -193,61 +209,71 @@
     }
 
     function measure() {
-      const rect = canvas.getBoundingClientRect();
-      const w = Math.max(1, rect.width);
-      const h = Math.max(1, rect.height);
+      const doc = document.documentElement;
+      const w = Math.max(1, doc.clientWidth || window.innerWidth);
+      const h = Math.max(1, window.innerHeight);
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
       state.w = w;
       state.h = h;
       state.dpr = dpr;
+      state.scale = w <= 860 ? 92 / GRID_H : 118 / GRID_H;
+
       canvas.width = Math.max(1, Math.round(w * dpr));
       canvas.height = Math.max(1, Math.round(h * dpr));
+      canvas.style.width = w + "px";
+      canvas.style.height = h + "px";
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      state.scale = Math.max(1.8, Math.min(5.4, (h - 14) / GRID_H));
     }
 
     function drawGrid(rows, col0, row0, originX, originY, scale) {
       for (let r = 0; r < rows.length; r++) {
         const line = rows[r];
+        const y1 = Math.round(originY + (row0 + r) * scale);
+        const y2 = Math.round(originY + (row0 + r + 1) * scale);
+        const h = Math.max(1, y2 - y1);
         for (let c = 0; c < line.length; c++) {
           const ch = line[c];
           if (ch === ".") continue;
           const x1 = Math.round(originX + (col0 + c) * scale);
           const x2 = Math.round(originX + (col0 + c + 1) * scale);
-          const y1 = Math.round(originY + (row0 + r) * scale);
-          const y2 = Math.round(originY + (row0 + r + 1) * scale);
           ctx.fillStyle = PALETTE[ch] || PALETTE.G;
-          ctx.fillRect(x1, y1, Math.max(1, x2 - x1), Math.max(1, y2 - y1));
+          ctx.fillRect(x1, y1, Math.max(1, x2 - x1), h);
         }
       }
     }
 
-    function drawCreeper() {
+    function smoothEase(v) {
+      return v * v * (3 - 2 * v);
+    }
+
+    function drawCreeper(ground) {
       const c = state.creeper;
       if (!c.alive) return;
 
       const { sw, sh } = spriteSize();
       const s = state.scale;
-      const base = state.h - 2;
+      const base = ground - 2;
       const top = base - sh;
-      const cx = c.x + sw / 2;
+      if (base < -24 || top > state.h + 24) return;
 
-      ctx.save();
+      const cx = Math.round(c.x + sw / 2);
+
       ctx.fillStyle = "rgba(0, 0, 0, 0.38)";
       ctx.beginPath();
       ctx.ellipse(cx, base - 0.5, sw * 0.72, Math.max(2.4, s * 0.5), 0, 0, Math.PI * 2);
       ctx.fill();
-      ctx.restore();
 
       const swing = reduceMotion ? 0 : Math.sin(c.phase);
-      const liftLeft = Math.max(0, swing) * 1.4 * s;
-      const liftRight = Math.max(0, -swing) * 1.4 * s;
-      const stride = swing * 0.5 * s;
-      const bob = reduceMotion ? 0 : -Math.abs(swing) * 0.5 * s;
+      const easeLeft = smoothEase(Math.max(0, swing));
+      const easeRight = smoothEase(Math.max(0, -swing));
+      const liftLeft = easeLeft * 1.35 * s;
+      const liftRight = easeRight * 1.35 * s;
+      const stride = (easeLeft - easeRight) * 0.45 * s * c.turn;
+      const bob = (easeLeft + easeRight) * 0.2 * s;
 
-      drawGrid(LEG_LEFT, 0, 20, c.x + stride, top - liftLeft + bob, s);
-      drawGrid(LEG_RIGHT, 4, 20, c.x - stride, top - liftRight + bob, s);
+      drawGrid(LEG_LEFT, 0, 20, c.x + stride, top - liftLeft, s);
+      drawGrid(LEG_RIGHT, 4, 20, c.x - stride, top - liftRight, s);
       drawGrid(BODY, 0, 8, c.x, top + bob, s);
       drawGrid(HEAD, 0, 0, c.x, top + bob, s);
     }
@@ -321,7 +347,7 @@
 
       const { sw, sh } = spriteSize();
       const cx = c.x + sw / 2;
-      const cy = state.h - 2 - sh * 0.52;
+      const cy = groundY() - 2 - sh * 0.52;
 
       c.alive = false;
       state.respawnAt = state.now + RESPAWN_DELAY;
@@ -330,22 +356,34 @@
       state.flashY = cy;
       state.shake = 1;
       spawnExplosion(cx, cy);
-      canvas.style.cursor = "default";
+      setHoverCursor(false);
     }
 
     function hitTest(clientX, clientY) {
       const c = state.creeper;
       if (!c.alive) return false;
 
-      const rect = canvas.getBoundingClientRect();
-      const x = clientX - rect.left;
-      const y = clientY - rect.top;
       const { sw, sh } = spriteSize();
-      const top = state.h - 2 - sh;
-      const padX = 10;
+      const base = groundY() - 2;
+      const top = base - sh;
+      const padX = 12;
       const padY = 8;
 
-      return x >= c.x - padX && x <= c.x + sw + padX && y >= top - padY && y <= state.h;
+      return (
+        clientX >= c.x - padX &&
+        clientX <= c.x + sw + padX &&
+        clientY >= top - padY &&
+        clientY <= base + 2
+      );
+    }
+
+    function overUi(clientX, clientY) {
+      const el = document.elementFromPoint(clientX, clientY);
+      return !!(el && el.closest("a, button, summary, input, textarea, select, label, .site-header"));
+    }
+
+    function isCreeperHit(clientX, clientY) {
+      return !overUi(clientX, clientY) && hitTest(clientX, clientY);
     }
 
     function update(dt, now) {
@@ -368,9 +406,10 @@
 
       if (c.alive) {
         if (!reduceMotion) {
-          c.phase += dt * 7.2;
+          c.phase += dt * STEP_SPEED;
           c.x += c.dir * SPEED * dt;
         }
+        c.turn += (c.dir - c.turn) * (1 - Math.exp(-dt * 12));
 
         const minX = 8;
         const maxX = Math.max(minX, state.w - sw - 8);
@@ -392,7 +431,7 @@
       for (let i = state.particles.length - 1; i >= 0; i--) {
         const p = state.particles[i];
         p.life -= dt;
-        if (p.life <= 0 || p.y > state.h + 40) {
+        if (p.life <= 0 || p.y > state.h + 60) {
           state.particles.splice(i, 1);
           continue;
         }
@@ -404,7 +443,7 @@
       }
     }
 
-    function draw() {
+    function draw(ground) {
       ctx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
       ctx.clearRect(0, 0, state.w, state.h);
 
@@ -414,7 +453,7 @@
         ctx.translate((Math.random() - 0.5) * amp, (Math.random() - 0.5) * amp);
       }
 
-      drawCreeper();
+      drawCreeper(ground);
 
       for (const r of state.rings) {
         const k = 1 - r.life / r.maxLife;
@@ -469,7 +508,7 @@
       state.last = now;
       state.now = now;
       update(dt, now);
-      draw();
+      draw(groundY());
       requestAnimationFrame(frame);
     }
 
@@ -482,20 +521,19 @@
       }
     }
 
-    canvas.addEventListener("pointerdown", (event) => {
+    window.addEventListener("pointerdown", (event) => {
       if (event.pointerType === "mouse" && event.button !== 0) return;
-      if (!hitTest(event.clientX, event.clientY)) return;
+      if (!isCreeperHit(event.clientX, event.clientY)) return;
       event.preventDefault();
       explode();
-    });
+    }, { passive: false });
 
-    canvas.addEventListener("pointermove", (event) => {
-      canvas.style.cursor = hitTest(event.clientX, event.clientY) ? "pointer" : "default";
-    });
+    window.addEventListener("pointermove", (event) => {
+      if (event.pointerType === "touch") return;
+      setHoverCursor(isCreeperHit(event.clientX, event.clientY));
+    }, { passive: true });
 
-    canvas.addEventListener("pointerleave", () => {
-      canvas.style.cursor = "default";
-    });
+    document.addEventListener("mouseleave", () => setHoverCursor(false));
 
     let resizeRaf = 0;
     function scheduleResize() {
@@ -504,10 +542,7 @@
     }
 
     window.addEventListener("resize", scheduleResize);
-    if (window.ResizeObserver) {
-      const observer = new ResizeObserver(scheduleResize);
-      observer.observe(canvas);
-    }
+    window.addEventListener("orientationchange", scheduleResize);
 
     measure();
     const { sw } = spriteSize();

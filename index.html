@@ -11,7 +11,7 @@
   <meta property="og:type" content="website">
   <link rel="icon" type="image/png" href="server-icon.png?v=3">
   <link rel="apple-touch-icon" href="server-icon.png?v=3">
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
   <canvas id="particles" aria-hidden="true"></canvas>
@@ -77,7 +77,23 @@
         </div>
 
         <div class="hero-visual" aria-hidden="true">
-          <div class="portal-ring"></div>
+          <svg class="portal-ring" viewBox="0 0 360 360" aria-hidden="true">
+            <defs>
+              <linearGradient id="ring-green" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#4bd6a0" stop-opacity="0"/>
+                <stop offset="0.5" stop-color="#4bd6a0" stop-opacity="0.7"/>
+                <stop offset="1" stop-color="#8be9bf" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="ring-gold" x1="1" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#d9c37e" stop-opacity="0"/>
+                <stop offset="0.5" stop-color="#d9c37e" stop-opacity="0.45"/>
+                <stop offset="1" stop-color="#d9c37e" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <circle cx="180" cy="180" r="172" fill="none" stroke="#4bd6a0" stroke-opacity="0.12" stroke-width="1.5"/>
+            <circle cx="180" cy="180" r="172" fill="none" stroke="url(#ring-green)" stroke-width="2.5" stroke-linecap="round" pathLength="1000" stroke-dasharray="280 170 400 150"/>
+            <circle cx="180" cy="180" r="165" fill="none" stroke="url(#ring-gold)" stroke-width="2" stroke-linecap="round" pathLength="1000" stroke-dasharray="150 480 220 150"/>
+          </svg>
           <img src="logo-mark.png?v=3" alt="" class="hero-logo" width="279" height="214">
           <div class="float-card float-card-1">
             <span class="float-icon">

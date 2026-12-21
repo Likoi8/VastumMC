@@ -112,7 +112,7 @@
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
 
-  const colors = ["57, 224, 196", "244, 214, 124", "143, 245, 221"];
+  const colors = ["75, 214, 160", "75, 214, 160", "75, 214, 160", "130, 232, 183", "217, 195, 126"];
   let width = 0;
   let height = 0;
   let particles = [];
@@ -128,7 +128,7 @@
     canvas.style.height = `${height}px`;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const count = Math.max(18, Math.min(54, Math.floor((width * height) / 30000)));
+    const count = Math.max(12, Math.min(32, Math.floor((width * height) / 45000)));
     particles = Array.from({ length: count }, () => makeParticle(true));
   }
 
@@ -140,7 +140,7 @@
       size,
       speed: 0.15 + Math.random() * 0.5,
       drift: (Math.random() - 0.5) * 0.22,
-      alpha: 0.12 + Math.random() * 0.35,
+      alpha: 0.07 + Math.random() * 0.18,
       phase: Math.random() * Math.PI * 2,
       color: colors[Math.floor(Math.random() * colors.length)]
     };
